@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2-Day IoT Workshop</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --dark-purple: #7E1DFF;
+      --light-purple: #B832F7;
+      --neon-pink: #F156D1;
+      --electric-blue: #00C1FF;
+      --light-blue: #75F2FF;
+      --black-bg: #1A1A1A;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: var(--black-bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background-color: rgba(26, 26, 26, 0.6);
+      backdrop-filter: blur(5px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--electric-blue);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-size: 1rem;
+      transition: color 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    nav a:hover {
+      color: #a7a7a7;
+    }
+
+    /* Hamburger Menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1rem;
+      padding-top: 90px;
+      background: url('./WhatsApp Image 2025-09-03 at 1.50.26 AM.jpeg') no-repeat center/cover;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      text-shadow: 0 0 20px var(--electric-blue);
+    }
+
+    .hero h1 span {
+      color: var(--neon-pink);
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: #ddd;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .time-box {
+      background: #1A1A1A;
+      border: 1px solid var(--dark-purple);
+      border-radius: 12px;
+      padding: 1rem;
+      width: 70px;
+      box-shadow: 0 0 20px var(--light-purple);
+    }
+
+    .time-box h2 {
+      font-size: 1.5rem;
+      color: var(--light-blue);
+    }
+
+    .cta {
+      margin-top: 2rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #f7f7f7;
+      background: linear-gradient(90deg, var(--neon-pink), var(--electric-blue));
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--neon-pink);
+      transition: all 0.3s ease;
+    }
+    a.cta {
+      text-decoration: none; 
+      color: white;          
+      display: inline-block; 
+            }
+    .cta:hover {
+      box-shadow: 0 0 25px var(--electric-blue);
+      transform: scale(1.05);
+    }
+
+    /* ===== WORKSHOP SECTION ===== */
+    
+    .workshop-overview {
+      background: radial-gradient(circle at 30% 20%, #7E1DFF55, transparent 60%),
+                  radial-gradient(circle at 70% 80%, #00C1FF55, transparent 60%),
+                  radial-gradient(circle at 80% 30%, #F156D155, transparent 60%);
+      display: grid;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    
+.workshop-overview * {
+  position: relative; /* keeps text/content above background */
+  z-index: 1;
+}
+    .workshop-overview .title {
+      text-align: center;
+      color: var(--electric-blue);
+padding-top: 5%; 
+   }
+    .workshop-overview .subtitle {
+      text-align: center;
+      color: var(--neon-pink);
+      margin-top: 5%;
+    }
+    .workshop-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+      align-items: flex-start;
+      margin: auto;
+     padding: 0px 10px; 
+    }
+
+    .workshop-image,
+    .workshop-details {
+      flex: 1;
+      min-width: 300px;
+      padding-bottom: 5%;
+    }
+    
+
+    .workshop-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      padding-bottom: 5%;
+    }
+
+    .btn-closed {
+      background-color: var(--electric-blue);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .btn-closed:hover {
+      background-color: #00a6d6;
+      box-shadow: 0 0 12px var(--electric-blue);
+    }
+
+    .workshop-details {
+      background: rgba(126,29,255,0.1);
+      border: 1px solid var(--light-purple);
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      
+  background: 
+    url("your-background.png") no-repeat center/cover, /* 🔥 IoT image */
+    radial-gradient(circle at 30% 20%, #7E1DFF55, transparent 60%),
+    radial-gradient(circle at 70% 80%, #00C1FF55, transparent 60%),
+    radial-gradient(circle at 80% 30%, #F156D155, transparent 60%);
+  padding: 80px 15px;
+    }
+
+    .about-img,
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+    }
+    .about-img{
+      padding-left: 5%;
+    }
+
+    .about-img img {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      border-radius: 12px;
+  
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+      color: var(--light-blue);
+      text-shadow: 0 0 15px var(--electric-blue);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+ background: 
+    radial-gradient(circle at 30% 20%, #7E1DFF55, transparent 60%),
+    radial-gradient(circle at 70% 80%, #00C1FF55, transparent 60%),
+    radial-gradient(circle at 80% 30%, #F156D155, transparent 60%),
+    #1A1A1A;
+    color: var(--white);
+    border-top-left-radius: px;
+  border-top-right-radius: 2255px;
+    padding: 50px 20px 20px;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    gap: 40px;
+  }
+
+  .footer-column h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--electric-blue);
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-column ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-column ul li a {
+    text-decoration: none;
+    color: var(--white);
+    transition: color 0.3s;
+  }
+
+  .footer-column ul li a:hover {
+    color: var(--neon-pink);
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-icons a {
+    font-size: 1.2rem;
+    color: var(--white);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark-purple);
+    transition: all 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    background: var(--neon-pink);
+    transform: scale(1.1);
+  }
+
+  .footer-column p {
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+
+  .footer-column i {
+    margin-right: 8px;
+    color: var(--electric-blue);
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom span {
+    color: var(--electric-blue);
+    font-weight: bold;
+  }
+  .gallery-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #7E1DFF, #00C1FF);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.gallery-btn:hover {
+  background: linear-gradient(90deg, #B832F7, #F156D1);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+    /* ===== MEDIA QUERIES ===== */
+    @media (max-width: 1024px) {
+      header {
+        padding: 1rem 1.5rem;
+      }
+      nav {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: rgba(26, 26, 26, 0.95);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+      nav.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+      .cta {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+      }
+      .about-text h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1 class="logo">IoT Workshop</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#workshop-overview">Course</a>
+      <a href="#workshop-overview">Contact</a>
+      <a href="#about-section">About</a>
+    </nav>
+    <div class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id='hero' class="hero">
+    <h1>IoT with AI <span>Workshop</span> in <br>Rourkela Institute of Management Studies</h1>
+    <p>Join this 2-day workshop to strengthen your IoT skills</p>
+
+    <!-- Countdown -->
+    <div class="countdown">
+      <div class="time-box"><h2 id="days">00</h2><span>Days</span></div>
+      <div class="time-box"><h2 id="hours">00</h2><span>Hours</span></div>
+      <div class="time-box"><h2 id="minutes">00</h2><span>Min</span></div>
+      <div class="time-box"><h2 id="seconds">00</h2><span>Sec<span></div>
+    </div>
+
+    <!-- CTA -->
+<a href="https://forms.gle/YOUR-GOOGLE-FORM-LINK" target="_blank" class="cta">
+  Register Now
+</a>  </section>
+
+  <!-- WORKSHOP DETAILS -->
+  <section id='workshop-overview' class="workshop-overview">
+    <h2 class="title">Workshop</h2>
+    <h3 class="subtitle">Internet of Things (IoT)</h3>
+    <div class="workshop-container">
+      <div class="workshop-image">
+        <img src="WhatsApp Image 2025-09-03 at 1.50.26 AM.jpeg" alt="IoT Workshop">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSddL5id87RTI15rtXBECeoEhgwHKdkTNsbPgaPSo4vptoAheg/viewform?usp=header" target="_blank" class="btn-closed">Register Now</a>
+      </div>
+      <div class="workshop-details">
+        <h2 class="title">Workshop</h2>
+        <h3 class="subtitle">Internet of Things (IoT)</h3>
+        <h4>Agenda:</h4>
+        <ul>
+          <li>Introduction to IoT, Success stories, Layers of IoT</li>
+          <li>Intro to Arduino, ESP32, Networking basics, Sensor log</li>
+          <li>Sensor integration - Control devices from mobile</li>
+          <li>ESP32 with Blink, Road accident system</li>
+        </ul>
+        <p><strong>Attendees:</strong> Faculties, Technical Staff, Students.</p>
+        <a href="brocher_iot.pdf" download class="btn-closed">Download Brochure</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about-section" class="about-section">
+    <div class="about-img">
+      <img src="about-iot.png" alt="IoT Workshop Illustration">
+    </div>
+    <div class="about-text">
+      <h2>About Us</h2>
+  <p>
+    The <strong>Department of MCA at RIMS</strong> is deeply committed to contributing meaningfully to society by addressing <strong>real-world challenges</strong> through <strong>innovation and knowledge</strong>. Guided by its <strong>research and development initiatives</strong>, RIMS continuously strives to create <strong>solutions</strong> that respond to <strong>societal needs</strong> and promote <strong>positive change</strong>.
+  </p>
+
+  <p>
+    We are a group of <strong>students who attended an IoT internship at NIT</strong>, where we gained valuable hands-on experience in the <strong>Internet of Things</strong> and its applications. Inspired by this journey, we are now <strong>conducting this workshop at RIMS</strong> to share our learning, raise awareness about the <strong>potential of IoT devices</strong>, and explore how they can be integrated in solving <strong>pressing issues faced by communities</strong>.
+  </p>
+
+  <p>
+    Organized with a <strong>noble cause</strong> in mind, the workshop reflects RIMS’ vision of <strong>empowering individuals with knowledge</strong> and fostering <strong>innovations that serve society</strong> in diverse aspects.
+  </p>
+
+  <!-- Gallery Button -->
+  <div style="margin-top:20px;">
+    <a href="gallery.html" class="gallery-btn">📸 Visit Gallery</a>
+  </div>
+  </section>
+
+  <!-- FOOTER --><footer class="footer">
+  <div class="footer-container">
+    <!-- Social Media -->
+    
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      
+
+    <!-- Contact -->
+    <div class="footer-column">
+      <h3>Head Office</h3>
+      <p><i class="fas fa-home"></i>Rourkela institute of management studies<br>
+         Institutional Area, Phase-2, Gopabandhu Nagar,<br> Chhend Colony, Rourkela, Odisha 769015</p>
+      <p><i class="fas fa-phone"></i> +918895433703 <br>
+         +91  8658404313</p>
+    
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025, <span>rims_workshop.com</span>. All rights reserved.</p>
+  </div>
+</footer>
+
+  <!-- COUNTDOWN SCRIPT -->
+  <script>
+    const targetDate = new Date("2025-09-25T00:00:00").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+      document.getElementById("days").textContent = String(Math.floor(diff / (1000*60*60*24))).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / (1000*60*60)) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+  <script src="https://kit.fontawesome.com/13ab8495f3.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery Page</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #1A1A1A;
+      color: #fff;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #75F2FF;
+    }
+
+    p {
+      line-height: 1.7;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Video Section ===== */
+    .video-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .video-box {
+      flex: 1.2;
+      min-width: 350px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* Instagram embed adjustment */
+    .instagram-media {
+      border-radius: 12px !important;
+      box-shadow: 0 8px 20px  !important;
+    }
+
+    .video-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #7E1DFF, #F156D1);
+      color: #fff;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: transform 0.3s;
+    }
+    .cta-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== Gallery Section ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .video-section {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Section 1: Drone Video ===== -->
+  <section class="video-section">
+    <div class="video-box">
+      <!-- Instagram Reel Embed -->
+      <blockquote class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/reel/XXXXXXXXX/"
+        data-instgrm-version="14"
+        style="max-width:540px; width:100%; margin:0 auto; border-radius:12px;">
+      </blockquote>
+    </div>
+
+    <div class="video-content">
+      <h2>Our Drone Project</h2>
+      <p>
+        Watch the highlights of our IoT-powered drone system 🚀.  
+        Built with ESP32 and sensors, this project demonstrates  
+        real-time control and smart applications in the sky.  
+      </p>
+      <a href="https://www.instagram.com/reel/XXXXXXXXX/" target="_blank" class="cta-btn">
+        Watch on Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Section 2: Internship Gallery ===== -->
+  <section>
+    <h2>NIT Internship Experience</h2>
+    <p>Here are some glimpses from our IoT internship at NIT, where we explored, built, and collaborated on innovative projects.</p>
+    <div class="gallery">
+      <img src="internship1.jpg" alt="Team presenting IoT project at NIT">
+<img src="internship2.jpg" alt="Working on ESP32 sensors during internship">
+<img src="internship3.jpg" alt="Group discussion on IoT architecture">
+<img src="internship4.jpg" alt="Testing smart parking prototype">
+<img src="internship5.jpg" alt="Drone demo during NIT internship">
+<img src="internship6.jpg" alt="Internship team photo at NIT campus">
+
+    </div>
+  </section>
+
+  <!-- Instagram Script -->
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
